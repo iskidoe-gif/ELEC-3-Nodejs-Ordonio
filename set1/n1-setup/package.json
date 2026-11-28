@@ -1,0 +1,19 @@
+{
+  "name": "n1-setup",
+  "version": "1.0.0",
+  "description": "My first Node.js project",
+  "license": "ISC",
+  "author": "Jonathan L. Ordonio",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+  "start": "node index.js",
+  "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "lodash": "^4.18.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

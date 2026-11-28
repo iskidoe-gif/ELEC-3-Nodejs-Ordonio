@@ -1,0 +1,46 @@
+# Jonathan L. Ordonio
+# IV-BSIT-B
+# N1 - Project Setup and Package Management
+# Nov. 28, 2026
+
+N1: Project Setup and Package Management
+
+Explanation of package.json Fields
+
+1. name
+
+The name field specifies the name of the Node.js project. It identifies the project and is also used when managing or publishing packages through npm.
+
+2. version
+
+The version field indicates the current version of the project. It helps identify updates and changes made to the application.
+
+3. description
+
+The description field provides a short explanation of what the project does. It helps developers understand the purpose of the project.
+
+4. main
+
+The main field specifies the primary entry point of the application. In this project, the entry point is index.js.
+
+5. scripts
+
+The scripts field contains commands that can be executed using npm. For example, the start script allows the application to run using the `npm start` command.
+
+6. dependencies
+
+Dependencies are external packages required by the application to function properly. These packages are installed using `npm install` and are generally needed when the application runs.
+
+7. devDependencies
+
+DevDependencies are packages used during development but are not normally required when running the application in production. An example is Nodemon, which automatically restarts the application when changes are made to the source code.
+
+Questions
+
+1. What is the node_modules folder?
+
+The node_modules folder is automatically created when npm installs packages. It contains the external libraries and packages required by the project, including their supporting dependencies.
+
+2. Why is node_modules not included when submitting or sharing a project?
+
+The node_modules folder is usually not included because it can contain thousands of files and significantly increase the project size. Instead, developers share the package.json and package-lock.json files, which contain the project's dependency information. Other developers can recreate the node_modules folder by running `npm install` in the project directory.
