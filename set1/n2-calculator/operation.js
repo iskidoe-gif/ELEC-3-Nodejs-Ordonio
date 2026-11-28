@@ -1,3 +1,8 @@
+//  Jonathan L. Ordonio
+//  IV-BSIT-B
+//  N2 - Modular Calculator
+//  Nov. 28, 2026
+
 // adds all provided numbers
 function add(...numbers) {
     return numbers.reduce((total, num) => total + num, 0);
