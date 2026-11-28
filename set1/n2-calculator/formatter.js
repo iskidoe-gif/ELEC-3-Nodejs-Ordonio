@@ -25,6 +25,4 @@ function formatResult(operation, numbers, result) {
 }
 
 // Export the function for use in other files
-module.exports = {
-    formatResult
-};
+module.exports = formatResult;
