@@ -32,7 +32,7 @@ installing packages, dependencies, and node_modules
 
  
 
-![N1 Program Output](./set1/n1-setup/Screenshot 2026-11-28 113535.png)
+![N1 Program Output](./set1/n1-setup/Screenshot%202026-11-28%20113535.png)
 
  
 
@@ -76,7 +76,7 @@ python set1/p2/p2_main.py
 
  
 
-![P2 Program Output](./screenshots/p2_student_module.png)
+![N2 Program Output](./set1/n2-calculator/Screenshot%202026-11-28%20142118.png)
 
  
 
@@ -118,7 +118,7 @@ python set1/p3/p3_record_manager.py
  
 ***Sample Screenshot**
 
-![P1 Program Output](./screenshots/p3_record_manager.png)
+![N3 Program Output](./set1/n3-file-manager/Screenshot%202026-11-28%20154420.png)
  
 
 ### P4 - Safe Menu Program 
@@ -163,4 +163,4 @@ python set1/p4/p4_exceptions.py
 
 ***Sample Screenshot**
 
-![P1 Program Output](./screenshots/p4_exceptions.png)
+![N3 Program Output](./set1/n3-file-manager/Screenshot%202026-11-28%20155050.png)
