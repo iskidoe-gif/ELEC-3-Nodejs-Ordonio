@@ -1,3 +1,7 @@
+//  Jonathan L. Ordonio
+//  IV-BSIT-B
+//  N5 - REST-style API
+//  Dec. 4,2026
 
 const http = require('http');
 
@@ -61,7 +65,123 @@ const server = http.createServer(async (req, res) => {
 
         return sendJSON(res, 200, student);
     }
-    // Other methods and routes will be added in Part 2.
+    
+    // POST - Add a new student
+    else if (req.method === 'POST' && pathname === '/api/students') {
+        try {
+            const data = await readBody(req);
+
+            if (
+                typeof data.name !== 'string' ||
+                !data.name.trim() ||
+                typeof data.course !== 'string' ||
+                !data.course.trim() ||
+                data.age === undefined ||
+                data.age === null ||
+                data.age === ''
+            ) {
+                return sendJSON(res, 400, {
+                    message: 'Name, age, and course are required'
+                });
+            }
+
+            const age = Number(data.age);
+
+            if (!Number.isInteger(age) || age <= 0) {
+                return sendJSON(res, 400, {
+                    message: 'Age must be a positive integer'
+                });
+            }
+
+            const newStudent = {
+                id: students.length > 0
+                    ? Math.max(...students.map(s => s.id)) + 1
+                    : 1,
+                name: data.name.trim(),
+                age: age,
+                course: data.course.trim()
+            };
+
+            students.push(newStudent);
+
+            return sendJSON(res, 201, newStudent);
+
+        } catch (error) {
+            return sendJSON(res, 400, {
+                message: 'Invalid JSON body'
+            });
+        }
+    }
+
+    // PUT - Update a student
+    else if (req.method === 'PUT' && /^\/api\/students\/\d+$/.test(pathname)) {
+        try {
+            const id = Number(pathname.split('/')[3]);
+            const student = students.find(s => s.id === id);
+
+            if (!student) {
+                return sendJSON(res, 404, {
+                    message: 'Student not found'
+                });
+            }
+
+            const data = await readBody(req);
+
+            if (
+                typeof data.name !== 'string' ||
+                !data.name.trim() ||
+                typeof data.course !== 'string' ||
+                !data.course.trim() ||
+                data.age === undefined ||
+                data.age === null ||
+                data.age === ''
+            ) {
+                return sendJSON(res, 400, {
+                    message: 'Name, age, and course are required'
+                });
+            }
+
+            const age = Number(data.age);
+
+            if (!Number.isInteger(age) || age <= 0) {
+                return sendJSON(res, 400, {
+                    message: 'Age must be a positive integer'
+                });
+            }
+
+            student.name = data.name.trim();
+            student.age = age;
+            student.course = data.course.trim();
+
+            return sendJSON(res, 200, student);
+
+        } catch (error) {
+            return sendJSON(res, 400, {
+                message: 'Invalid JSON body'
+            });
+        }
+    }
+
+    // DELETE - Remove a student
+    else if (req.method === 'DELETE' && /^\/api\/students\/\d+$/.test(pathname)) {
+        const id = Number(pathname.split('/')[3]);
+        const index = students.findIndex(s => s.id === id);
+
+        if (index === -1) {
+            return sendJSON(res, 404, {
+                message: 'Student not found'
+            });
+        }
+
+        const deletedStudent = students.splice(index, 1)[0];
+
+        return sendJSON(res, 200, {
+            message: 'Student deleted successfully',
+            student: deletedStudent
+        });
+    }
+
+    // Unknown routes
     else {
         return sendJSON(res, 404, {
             message: 'Endpoint not found'
@@ -73,3 +193,4 @@ const server = http.createServer(async (req, res) => {
 server.listen(8000, () => {
     console.log('Student API running at http://localhost:8000');
 });
+ 
