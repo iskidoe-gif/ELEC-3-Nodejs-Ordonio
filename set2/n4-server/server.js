@@ -7,9 +7,11 @@
 const http = require('http');
 
 const server = http.createServer((req, res) => {
+    const url = new URL(req.url, 'http://localhost:8000');
+    const pathname = url.pathname;
 
     // Home Page
-    if (req.url === '/') {
+    if (pathname === '/') {
         res.writeHead(200, {
             'Content-Type': 'text/html; charset=utf-8'
         });
@@ -22,7 +24,7 @@ const server = http.createServer((req, res) => {
     }
 
     // About Page
-    else if (req.url === '/about') {
+    else if (pathname === '/about') {
         res.writeHead(200, {
             'Content-Type': 'text/html; charset=utf-8'
         });
@@ -36,7 +38,7 @@ const server = http.createServer((req, res) => {
     }
 
     // Contact Page
-    else if (req.url === '/contact') {
+    else if (pathname === '/contact') {
         res.writeHead(200, {
             'Content-Type': 'text/html; charset=utf-8'
         });
