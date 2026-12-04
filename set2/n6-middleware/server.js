@@ -58,6 +58,34 @@ function loggerMiddleware(req, res, next) {
     next();
 }
 
+
+// JSON Middleware
+function jsonMiddleware(req, res, next) {
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+
+    next();
+}
+
+// Register middleware
+use(loggerMiddleware);
+use(jsonMiddleware);
+
+// Execute middleware in order
+function runMiddlewares(req, res, routeHandler) {
+    let index = 0;
+
+    function next() {
+        if (index < middlewares.length) {
+            const middleware = middlewares[index++];
+            middleware(req, res, next);
+        } else {
+            routeHandler(req, res);
+        }
+    }
+
+    next();
+}
+
 // Create server
 const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost:8000');
